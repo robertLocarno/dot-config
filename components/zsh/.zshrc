@@ -2,7 +2,7 @@
 ### VARIABLES ###
 #################
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/custom:$PATH"
 
 export EDITOR='nvim'
 export VISUAL='nvim'

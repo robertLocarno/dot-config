@@ -9,6 +9,11 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
+-- XDG ENV setup
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+
 -- Enable debug logs
 --   NOTE: Disable when not actively debugging, this slows things down
 -- debug.disable_logs = false
@@ -21,6 +26,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("clipse -listen")
 	-- Start the status bar
 	hl.exec_cmd("noctalia")
+	-- Set primary monitor
+	hl.exec_cmd("xrandr --output DP-1 --primary")
 end)
 
 -- Notify config was reloaded
