@@ -25,6 +25,7 @@ return {
 					vim.cmd("edit")
 				end, 500)
 			end, opts "Restart LSP client")
+
 		end
 
 		M.capabilities = vim.lsp.protocol.make_client_capabilities()

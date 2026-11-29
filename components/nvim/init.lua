@@ -16,6 +16,9 @@ vim.opt.smartcase = true
 vim.opt.wrap = false
 vim.opt.signcolumn = 'yes'
 
+-- Enable autoloading of .vimrc files (Requires `:trust` first)
+vim.o.exrc = true
+
 -- vim.diagnostic.config({ virtual_lines = true })
 vim.diagnostic.config({ virtual_text = true })
 
