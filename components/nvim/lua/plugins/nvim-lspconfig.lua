@@ -7,13 +7,14 @@ return {
 
 		M.on_attach = function(_, bufnr)
 			local function opts(desc)
-				return { buffer = bufnr, desc = "LSP" .. desc }
+				return { buffer = bufnr, desc = "(LSP) " .. desc }
 			end
 
 			map("n", "gD", vim.lsp.buf.declaration, opts "Go to declaration")
 			map("n", "gd", vim.lsp.buf.definition, opts "Go to definition")
 			map("n", "<leader>D", vim.lsp.buf.type_definition, opts "Go to type definition")
 			map("n", "<leader>ca", vim.lsp.buf.code_action, opts "Perform Code Action")
+			map("n", "<leader>lf", function() vim.lsp.buf.format() end, opts "Format file")
 
 			map("n", "<leader>lr", function()
 				local clients = vim.lsp.get_clients({ bufnr = bufnr })

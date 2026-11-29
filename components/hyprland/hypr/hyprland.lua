@@ -74,8 +74,18 @@ hl.monitor({
 	scale    = "auto",
 })
 
+-- Old HDMI config, can delete once stable
+-- hl.monitor({
+-- 	output   = "HDMI-A-1",
+-- 	disabled = false,
+-- 	mode     = "preferred",
+-- 	position = "auto-center-left",
+-- 	transform = 1,
+-- 	scale    = "auto",
+-- })
+
 hl.monitor({
-	output   = "HDMI-A-1",
+	output   = "DP-3",
 	disabled = false,
 	mode     = "preferred",
 	position = "auto-center-left",
@@ -88,7 +98,7 @@ hl.monitor({
 -----------------------------------
 
 hl.workspace_rule({ workspace = "1", monitor = "DP-1", persistent = true })
-hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", persistent = true })
+hl.workspace_rule({ workspace = "2", monitor = "DP-3", persistent = true })
 hl.workspace_rule({ workspace = "3", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "4", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = "DP-1", persistent = true })

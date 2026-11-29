@@ -11,3 +11,5 @@ Install the following plugins:
 - hyprtoolkit: `pacman -S hyprtoolkit`
 
 Also remember to configure the wallpapers for hyprpaper & hyprlock. Probably need to find a way for per-device config.
+
+To fix primary monitor, use `xrandr --output DP-1 --primary`.
