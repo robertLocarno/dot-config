@@ -205,6 +205,19 @@ hl.on("config.reloaded", function()
 	})
 end)
 
+-- Monitor changes
+local update_primary = function ()
+	hl.exec_cmd("xrandr --output DP-1 --primary")
+
+	hl.notification.create({
+		text = "Monitor order reset",
+		timeout = 1000,
+	})
+end
+hl.on("monitor.added", update_primary)
+hl.on("monitor.removed", update_primary)
+hl.on("monitor.layout_changed", update_primary)
+
 -- Noctalia shortcuts
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 -- hl.bind(mainMod .. " + SPACE", function()
@@ -268,7 +281,7 @@ hl.config({
 		rounding_power = 2,
 
 		active_opacity = 1.0,
-		inactive_opacity = 0.95,
+		inactive_opacity = 1.0,
 
 		shadow = {
 			enabled = true,
