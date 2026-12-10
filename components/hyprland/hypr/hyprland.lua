@@ -14,11 +14,6 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
--- Enable debug logs
---   NOTE: Disable when not actively debugging, this slows things down
--- debug.disable_logs = false
--- debug.gl_debugging = true
-
 hl.on("hyprland.start", function()
 	-- enable polkit authentication agent
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -306,6 +301,12 @@ hl.config({
 	misc = {
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
+	},
+	debug = {
+	-- NOTE: Disable when not actively debugging, this slows things down
+		disable_logs = true,
+		disable_time = true,
+		gl_debugging = true
 	}
 })
 
